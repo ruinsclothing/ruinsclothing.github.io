@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&family=Raleway:wght@200;300&family=Sedgwick+Ave+Display&family=Barlow+Condensed:wght@300&family=Instrument+Serif:ital@1&family=Anton&family=Caveat:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Doto:wght@900&display=swap" rel="stylesheet">
   <script>(function(){var t='brown';try{var q=new URLSearchParams(location.search).get('theme');if(q==='orange'||q==='green'||q==='brand'||q==='brown')t=q;}catch(e){}if(t!=='orange')document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="vendor/lenis.css?v=20261124192654">
-  <link rel="stylesheet" href="css/style.css?v=20261124192654">
+  <link rel="stylesheet" href="vendor/lenis.css?v=20261207142734">
+  <link rel="stylesheet" href="css/style.css?v=20261207142734">
 </head>
 <body class="is-loading">
 
@@ -141,35 +141,22 @@
       </div>
     </section>
 
-    <!-- 1b · LUMERA-STYLE BLOCK: giant orange logo, model, orange band with the glow -->
-    <section class="lum" id="intro">
-      <!-- Glass panel: solid colour, huge word behind the model (PUNK / Gilded),
-           model behind frosted glass with one clear window (Adoe), editorial labels (Artstock) -->
-      <div class="gw" data-gw>
-        <!-- RERISE: big stacked white lines on concrete -->
-        <div class="gw__lines" aria-hidden="true">
-          <div>Basics for</div><div>every day</div><div>Built to last</div><div>Made in Cairo</div><div>Worn again</div><div>and again.</div>
+    <!-- 2 · SHOP ALL (second, so visitors reach the products fast) -->
+    <section class="shop" id="shop">
+      <div class="shop__head">
+        <h2 class="shop__title">Shop <span>all</span></h2>
+        <div class="shop__filters mono" role="tablist" data-filters>
+          <button class="is-on" data-filter="all">All</button>
+          <button data-filter="Knitwear">Knitwear</button>
+          <button data-filter="Hoodies">Hoodies</button>
+          <button data-filter="Jackets">Jackets</button>
+          <button data-filter="Tops">Tops</button>
         </div>
-        <div class="gw__label gw__label--tl"><em>RUINS.</em><br>Archive 01</div>
-        <div class="gw__label gw__label--tr">Made<br><em>in Cairo</em></div>
-        <span class="gw__num">01</span>
-        <!-- the model behind frosted glass; the square window is the pointer -->
-        <figure class="gw__fig" data-gw-fig>
-          <img class="gw__frost" src="img/on/crewneck-black.webp" alt="Knit Crewneck in Black, worn" loading="lazy">
-        </figure>
-        <div class="gw__winbox" aria-hidden="true"><div class="gw__win" data-gw-win><img class="gw__clear" src="img/on/crewneck-black.webp" alt="" loading="lazy"></div></div>
-        <p class="gw__vert"><b>Basics //</b> 2026 archive</p>
-        <div class="gw__details">
-          <span class="mono">Slogan</span>
-          <b>Basics built to last.</b>
-          <p>Knit Crewneck in black. A heavy knit with a ribbed neck and a clean, boxy line. Made in Cairo.</p>
-          <a href="#piece/knit-crewneck/black" data-gw-open>View piece <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="gw__barcode" aria-hidden="true"></div>
       </div>
+      <div class="shop__grid" data-grid></div>
     </section>
 
-    <!-- 2 · SHOWCASE (giant word behind the piece) -->
+    <!-- 3 · PRODUCT SWIPE (giant word behind the piece; a tap moves to the next one) -->
     <section class="show" id="archive">
       <div class="show__pin">
         <div class="show__words" data-show-words></div>
@@ -185,41 +172,25 @@
       </div>
     </section>
 
-    <!-- 2b · CAMPAIGN (test section) -->
+    <!-- 4 · MARWAN'S VIDEO (replaces the AI campaign film) -->
     <section class="cp-wrap">
-      <!-- CAMPAIGN (test section): the jacket film, laid out like the FW '26 poster -->
       <div class="cp" data-cp>
         <p class="cp__t cp__t--a">Fall / Winter<br>Collection</p>
-        <p class="cp__t cp__t--b">R—02<br>Knit Zip Jacket</p>
+        <p class="cp__t cp__t--b">R—01<br>Zip Hoodie</p>
         <p class="cp__t cp__t--c">Everyday essentials<br>with a modern edge.</p>
-        <p class="cp__t cp__t--d">Charcoal<br>Grey</p>
-        <p class="cp__t cp__t--e">Premium<br>Knit</p>
+        <p class="cp__t cp__t--d">Brown</p>
+        <p class="cp__t cp__t--e">Brushed<br>Fleece</p>
         <p class="cp__t cp__t--f">FW<br>’26</p>
         <p class="cp__t cp__t--g">RUINS®<br>Clothing</p>
-        <a class="cp__t cp__t--h" href="#piece/knit-zip-jacket/black" data-cp-open>Shop the<br>collection <span aria-hidden="true">→</span></a>
+        <a class="cp__t cp__t--h" href="#piece/zip-hoodie/brown" data-cp-open>Shop the<br>collection <span aria-hidden="true">→</span></a>
         <div class="cp__film">
-          <canvas class="cp__video" data-cp-film role="img" aria-label="Model in a Ruins knit zip jacket"></canvas>
+          <video class="cp__video" data-cp-film src="video/marwan.mp4" poster="video/marwan-poster.webp" muted loop playsinline preload="none" aria-label="Marwan on the floor in the Ruins zip hoodie in brown"></video>
         </div>
       </div>
 
     </section>
 
-    <!-- 4 · SHOP -->
-    <section class="shop" id="shop">
-      <div class="shop__head">
-        <h2 class="shop__title">Shop <span>all</span></h2>
-        <div class="shop__filters mono" role="tablist" data-filters>
-          <button class="is-on" data-filter="all">All</button>
-          <button data-filter="Knitwear">Knitwear</button>
-          <button data-filter="Hoodies">Hoodies</button>
-          <button data-filter="Jackets">Jackets</button>
-          <button data-filter="Tops">Tops</button>
-        </div>
-      </div>
-      <div class="shop__grid" data-grid></div>
-    </section>
-
-    <!-- 3 · SPIN (text ring around the piece) -->
+    <!-- 5 · COMING SOON / SPIN (text ring around the piece) -->
     <section class="spin" id="new">
       <div class="spin__scene" data-spin>
         <div class="spin__world">
@@ -233,7 +204,7 @@
       </div>
     </section>
 
-    <!-- 5 · ABOUT (giant type with cards flying over) -->
+    <!-- 6 · ABOUT (giant type with cards flying over) -->
     <section class="about" id="about">
       <div class="about__type" aria-hidden="true">
         <div>BUILT TO LAST</div>
@@ -334,17 +305,17 @@
     window.addEventListener('load', function(){ setTimeout(function(){
       var d = document.createElement('pre'); d.id = 'dbg';
       d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#111;color:#0f0;font:11px/1.4 monospace;padding:10px;white-space:pre-wrap;max-height:45vh;overflow:auto;border-radius:6px';
-      d.textContent = 'RUINS check ' + '20261124192654' + '\nwidth ' + innerWidth + ' · hover ' + matchMedia('(hover: hover)').matches + ' · reduceMotion ' + matchMedia('(prefers-reduced-motion: reduce)').matches +
+      d.textContent = 'RUINS check ' + '20261207142734' + '\nwidth ' + innerWidth + ' · hover ' + matchMedia('(hover: hover)').matches + ' · reduceMotion ' + matchMedia('(prefers-reduced-motion: reduce)').matches +
         '\ngsap ' + (typeof gsap) + ' · ScrollTrigger ' + (typeof ScrollTrigger) + ' · Lenis ' + (typeof Lenis) +
         '\nloader gone ' + (getComputedStyle(document.querySelector('.loader')).display === 'none') + ' · rail pieces ' + document.querySelectorAll('.ri').length +
         '\n' + navigator.userAgent + '\nerrors: ' + (errs.length ? '\n' + errs.join('\n') : 'none');
       document.body.appendChild(d); }, 6000); });
   })();
   </script>
-  <script src="vendor/gsap.min.js?v=20261124192654"></script>
-  <script src="vendor/ScrollTrigger.min.js?v=20261124192654"></script>
-  <script src="vendor/lenis.min.js?v=20261124192654"></script>
-  <script src="js/products.js?v=20261124192654"></script>
-  <script src="js/main.js?v=20261124192654"></script>
+  <script src="vendor/gsap.min.js?v=20261207142734"></script>
+  <script src="vendor/ScrollTrigger.min.js?v=20261207142734"></script>
+  <script src="vendor/lenis.min.js?v=20261207142734"></script>
+  <script src="js/products.js?v=20261207142734"></script>
+  <script src="js/main.js?v=20261207142734"></script>
 </body>
 </html>

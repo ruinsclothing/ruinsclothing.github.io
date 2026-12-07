@@ -377,13 +377,22 @@
     }
     tl.to({}, { duration: 0.2 });
     const idx = $('[data-show-index]');
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: '.show', pin: '.show__pin', start: 'top top', end: () => `+=${(S.length - 0.4) * window.innerHeight}`,
       scrub: 0.6, animation: tl, anticipatePin: 1,
       onUpdate: self => {
         idx.textContent = String(Math.min(S.length, Math.round(self.progress * (S.length - 1)) + 1)).padStart(2, '0');
         gsap.set('[data-show-bar]', { scaleX: self.progress });
       }
+    });
+    // a tap (or click) anywhere on the section moves to the next product; after the last one it moves on to the next section
+    $('.show').addEventListener('click', e => {
+      if (e.target.closest('a, button')) return;
+      const n = S.length - 1, len = tl.duration();          // product k sits still at timeline time k
+      const cur = Math.floor(st.progress * len + 0.25);
+      const after = $('.show').nextElementSibling;
+      const target = cur >= n ? after.getBoundingClientRect().top + window.scrollY : st.start + ((cur + 1) / len) * (st.end - st.start);
+      lenis.scrollTo(target, { duration: 1.1 });
     });
   }
 
@@ -489,16 +498,7 @@
   });
 
   function buildScrollFX() {
-    // Glass panel (RERISE): lines slide in, the glass comes into focus, 
-    const gwT = { trigger: '.gw', start: 'top 70%' };
-    gsap.from('.gw__lines div', { xPercent: -6, autoAlpha: 0, duration: 1, stagger: 0.07, ease: 'power3.out', scrollTrigger: gwT });
-    if (hasHover) gsap.fromTo('#frostMap', { attr: { scale: 140 } }, { attr: { scale: 26 }, duration: 2, ease: 'power3.out', scrollTrigger: gwT });
-    gsap.from('.gw__fig', { yPercent: 6, autoAlpha: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: gwT });
-    gsap.from('.gw__win', { scale: 0, autoAlpha: 0, duration: 0.9, delay: 0.9, ease: 'expo.out', scrollTrigger: gwT });
-    gsap.from('.gw__label, .gw__num, .gw__vert, .gw__details, .gw__barcode', { autoAlpha: 0, y: 14, duration: 0.8, stagger: 0.06, delay: 0.6, ease: 'power3.out', scrollTrigger: gwT });
-    gsap.to('.gw__lines', { yPercent: -8, ease: 'none', scrollTrigger: { trigger: '.gw', start: 'top bottom', end: 'bottom top', scrub: 1 } });
-
-    // Campaign: labels type in from the sides, the film rises
+    // Marwan's video: labels type in from the sides, the film rises
     const cpT = { trigger: '.cp', start: 'top 70%' };
     gsap.from('.cp__film', { yPercent: 6, autoAlpha: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: cpT });
     gsap.from('.cp__t', { autoAlpha: 0, x: (i, el) => (el.className.match(/--[bdfh]/) ? 24 : -24), duration: 0.9, stagger: 0.07, delay: 0.3, ease: 'power3.out', scrollTrigger: cpT });
@@ -533,90 +533,16 @@
     } });
   }
 
-  /* ---------- glass panel: clear window over the frosted model ---------- */
-  const gw = $('[data-gw]'), gwFig = $('[data-gw-fig]'), gwWin = $('[data-gw-win]'), gwClear = $('.gw__clear');
-  const FACE = { x: 0.49, y: 0.105 };              // where the face is in the photo (square rests here)
-  const q = { duration: hasHover ? 0.28 : 0.12, ease: 'power3.out' };
-  const winX = gsap.quickTo(gwWin, 'x', q), winY = gsap.quickTo(gwWin, 'y', q);
-  const clrX = gsap.quickTo(gwClear, 'x', q), clrY = gsap.quickTo(gwClear, 'y', q);
-  function placeWin(fx, fy, clamp) {
-    const fw = gwFig.offsetWidth, fh = gwFig.offsetHeight, ww = gwWin.offsetWidth, wh = gwWin.offsetHeight;
-    let x = fx * fw - ww / 2, y = fy * fh - wh / 2;
-    if (clamp) { x = Math.max(0, Math.min(fw - ww, x)); y = Math.max(0, Math.min(fh - wh, y)); }
-    winX(x); winY(y); clrX(-x); clrY(-y);
-  }
-  function sizeClear() { gwClear.style.width = gwFig.offsetWidth + 'px'; gwClear.style.height = gwFig.offsetHeight + 'px'; }
-  if (gw) {
-    sizeClear(); placeWin(FACE.x, FACE.y, true);
-    window.addEventListener('resize', () => { sizeClear(); placeWin(FACE.x, FACE.y, true); });
-    if (hasHover) {
-      // over the model the pointer becomes the square: it looks through the frosted glass
-      gw.addEventListener('mousemove', e => {
-        const r = gwFig.getBoundingClientRect();
-        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-        gw.classList.toggle('is-peek', inside);
-        if (inside) placeWin((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, false);
-        else placeWin(FACE.x, FACE.y, true);
-      });
-      gw.addEventListener('mouseleave', () => { gw.classList.remove('is-peek'); placeWin(FACE.x, FACE.y, true); });
-    }
-    if (!hasHover) {
-      // phones: you move the square yourself — drag it over the model
-      gwWin.insertAdjacentHTML('beforeend', '<span class="gw__hint">Drag me ✥</span>');
-      let drag = false;
-      const at = e => { const r = gwFig.getBoundingClientRect(); placeWin((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, true); };
-      gwWin.addEventListener('pointerdown', e => { drag = true; gw.classList.add('is-dragged'); gwWin.setPointerCapture(e.pointerId); });
-      gwWin.addEventListener('pointermove', e => { if (drag) at(e); });
-      gwWin.addEventListener('pointerup', () => { drag = false; });
-      gwWin.addEventListener('pointercancel', () => { drag = false; });
-    }
-    $('[data-gw-open]').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openPV('knit-crewneck', 'black', 'on', gwFig); });
-  }
-  /* campaign film: drawn frame by frame on a canvas (no video player, no play/pause sign).
-     It starts by itself when you slide into the section and pauses when you leave. */
+  /* Marwan's video (replaces the AI campaign film): no player controls, muted, it plays by itself
+     while the section is on screen and pauses when you leave. */
   const film = $('[data-cp-film]');
   if (film) {
-    const N = 96, FPS = 12, frames = new Array(N);
-    let loaded = 0, started = false, playing = false, i = 0, last = 0;
-    const ctx = film.getContext('2d');
-    const size = () => {
-      const r = film.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      film.width = Math.round(r.width * dpr); film.height = Math.round(r.height * dpr);
-    };
-    const draw = k => {
-      const im = frames[k];
-      if (!im || !im.complete || !im.naturalWidth) return false;
-      const W = film.width, H = film.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s;
-      ctx.drawImage(im, (W - w) / 2, isMobile() ? 0 : (H - h) / 2, w, h);   // phones: keep her head in frame
-      return true;
-    };
-    const load = () => {
-      if (started) return; started = true;
-      for (let k = 0; k < N; k++) {
-        const im = new Image(); im.decoding = 'async';
-        im.onload = () => { loaded++; if (k === 0) { size(); draw(0); } };
-        im.src = `video/frames/${String(k).padStart(3, '0')}.webp`;
-        frames[k] = im;
-      }
-    };
-    const tick = t => {
-      if (!playing) return;
-      if (t - last >= 1000 / FPS) {
-        last = t;
-        const next = (i + 1) % N;
-        if (draw(next)) i = next;          // waits on a frame that is still loading
-      }
-      requestAnimationFrame(tick);
-    };
-    // start loading a little before the section arrives, play while it is on screen
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(); }), { rootMargin: '900px 0px' }).observe(film);
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && film.preload === 'none') { film.preload = 'auto'; film.load(); } }), { rootMargin: '900px 0px' }).observe(film);
     new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting && !playing) { playing = true; requestAnimationFrame(tick); }
-      else if (!e.isIntersecting) playing = false;
+      if (e.isIntersecting) { const p = film.play(); if (p && p.catch) p.catch(() => {}); }
+      else film.pause();
     }), { threshold: 0.2 }).observe(film);
-    window.addEventListener('resize', () => { if (started) { size(); draw(i); } });
-    $('[data-cp-open]').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openPV('knit-zip-jacket', 'black', 'cut', film); });
+    $('[data-cp-open]').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openPV('zip-hoodie', 'brown', 'cut', film); });
   }
   if (/[?&]theme=/.test(location.search)) document.body.classList.add('show-themes');
 

@@ -571,14 +571,14 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
   .gw__barcode { width: 84px; height: 38px; bottom: 22px; }
 }
 
-/* ---------- 1c · Campaign film (test section), laid out like the FW '26 poster ---------- */
+/* ---------- 4 · Marwan's video (replaced the AI campaign film), laid out like the FW '26 poster ---------- */
 .cp {
   --red: #D32622;   /* the film's own red */
   position: relative; overflow: hidden; height: clamp(640px, 100svh, 960px); background: #EDEEEC; color: var(--red);
 }
-.cp__film { position: absolute; left: 50%; top: -2%; height: 118%; aspect-ratio: 720 / 1280; transform: translateX(-36%);   /* zoomed in: bigger film, bottom runs off */
+.cp__film { position: absolute; left: 50%; top: 50%; width: min(58vw, 128svh); aspect-ratio: 1088 / 720; transform: translate(-50%, -50%);   /* landscape film between the labels */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%); }
-.cp__video { display: block; width: 100%; height: 100%; object-fit: cover; background: #EDEEEC url('../video/ruins-campaign-poster.webp') 50% 0 / cover no-repeat; }
+.cp__video { display: block; width: 100%; height: 100%; object-fit: cover; background: #EDEEEC url('../video/marwan-poster.webp') 50% 50% / cover no-repeat; }
 .cp__logo { position: absolute; z-index: 2; left: var(--gut); top: 9%; display: flex; align-items: flex-start; }
 .cp__logo .logo { font-size: clamp(64px, 8.4vw, 132px); color: var(--red); }
 .cp__logo sup { font-family: var(--sans); font-size: clamp(14px, 1.4vw, 22px); font-weight: 700; margin-left: 4px; }
@@ -602,9 +602,8 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
   .cp__t--b, .cp__t--d, .cp__t--f, .cp__t--h { text-align: right; justify-self: end; }
   .cp__t--e, .cp__t--a, .cp__t--c, .cp__t--g { text-align: left; justify-self: start; }
   .cp__t--f { font-size: 22px; }
-  .cp__film { grid-column: 1 / -1; order: 3; width: calc(100% + 2 * var(--gut)); margin: 6px calc(var(--gut) * -1); height: auto; aspect-ratio: 720 / 1100;
+  .cp__film { grid-column: 1 / -1; order: 3; width: calc(100% + 2 * var(--gut)); margin: 6px calc(var(--gut) * -1); height: auto; aspect-ratio: 1088 / 720;
     -webkit-mask-image: none; mask-image: none; }
-  .cp__video { object-position: 50% 0; transform: scale(1.12); transform-origin: 55% 8%; }
   .cp__film { overflow: hidden; }
   .cp__t--a, .cp__t--b { order: 1; } .cp__t--c, .cp__t--d { order: 2; }
   .cp__t--e, .cp__t--f { order: 4; } .cp__t--g, .cp__t--h { order: 5; }
