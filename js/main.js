@@ -11,6 +11,7 @@
 
   const byId = Object.fromEntries(D.products.map(p => [p.id, p]));
   const colorOf = (p, key) => p.colors.find(c => c.key === key) || p.colors[0];
+  const priceOf = (p, c) => (c && c.price != null) ? c.price : p.price;   // a colour can have its own price (from Shopify)
   const cutSrc = n => `img/cut/${n}.webp`;
   const onSrc = n => `img/on/${n}.webp`;
   const price = n => `${Number(n).toLocaleString('en-US')} ${D.currency}`;
@@ -270,7 +271,7 @@
     gsap.to(bodies[i], { x: dx, y: Math.min(0, dy), scale: s, transformOrigin: '50% 0%', duration: 0.9, ease: 'expo.inOut' });
     $('[data-zoom-count]').textContent = `${String(i + 1).padStart(2, '0')} / ${String(ris.length).padStart(2, '0')}`;
     $('[data-zoom-name]').textContent = p.name;
-    $('[data-zoom-meta]').textContent = `${c.label} · ${price(p.price)}`;
+    $('[data-zoom-meta]').textContent = `${c.label} · ${price(priceOf(p, c))}`;
     gsap.fromTo(zoomBox, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.45, ease: 'power3.out' });
   }
   function zoomOut() {
@@ -340,7 +341,7 @@
     const p = byId[s.id], c = colorOf(p, s.color);
     words.appendChild(el('div', 'sw', s.word));
     const im = el('img', 'ss'); im.src = cutSrc(c.cut); im.alt = `${p.name} in ${c.label}`; im.loading = 'lazy'; stage.appendChild(im);
-    const si = el('div', 'si', `<div class="mono">R—${p.no} · ${c.label}</div><div class="si__name">${p.name}</div><div class="mono">${price(p.price)}</div><p class="si__blurb">${p.blurb}</p><button class="btn btn--line" data-open="${p.id}" data-ck="${c.key}">View piece →</button>`);
+    const si = el('div', 'si', `<div class="mono">R—${p.no} · ${c.label}</div><div class="si__name">${p.name}</div><div class="mono" data-pp="${p.id}|${c.key}">${price(priceOf(p, c))}</div><p class="si__blurb">${p.blurb}</p><button class="btn btn--line" data-open="${p.id}" data-ck="${c.key}">View piece →</button>`);
     info.appendChild(si);
   });
   info.addEventListener('click', e => {
@@ -444,9 +445,11 @@
      4 · SHOP GRID
   ========================================================= */
   const grid = $('[data-grid]');
-  D.products.forEach(p => {
-    const withCut = p.colors.find(c => c.cut);
-    const main = withCut || p.colors[0];
+  (D.shop || D.products.map(p => [p.id])).forEach(([pid, ck]) => {
+    const p = byId[pid]; if (!p) return;
+    const one = ck ? colorOf(p, ck) : null;             // a card for one colour (the two jackets)
+    const withCut = one ? (one.cut && one) : p.colors.find(c => c.cut);
+    const main = one || withCut || p.colors[0];
     const onC = (main.on && main) || p.colors.find(c => c.on);
     const card = el('article', 'card');
     card.dataset.pid = p.id; card.dataset.type = p.type;
@@ -457,8 +460,8 @@
         ${onC ? `<img class="card__on" src="${onSrc(onC.on)}" alt="${p.name} worn, ${onC.label}" loading="lazy">` : ''}
         <button class="card__add mono">Quick add +</button>
       </div>
-      <div class="card__row"><span class="card__name">${p.name}</span><span class="mono">${price(p.price)}</span></div>
-      <div class="card__sub"><span class="mono">${p.colors.length} colour${p.colors.length > 1 ? 's' : ''}</span><span class="dots">${p.colors.map(c => `<i style="background:${swatchBg(c)}" title="${c.label}"></i>`).join('')}</span></div>`;
+      <div class="card__row"><span class="card__name">${p.name}</span><span class="mono" data-pp="${p.id}|${main.key}">${price(priceOf(p, main))}</span></div>
+      <div class="card__sub"><span class="mono">${one ? one.label : `${p.colors.length} colour${p.colors.length > 1 ? 's' : ''}`}</span><span class="dots">${p.colors.map(c => `<i style="background:${swatchBg(c)}" title="${c.label}"></i>`).join('')}</span></div>`;
     card.addEventListener('click', () => {
       const img = $('.card__cut', card) || $('.card__on', card);
       openPV(p.id, main.key, withCut ? 'cut' : 'on', img);
@@ -559,20 +562,20 @@
     if (pvState.view === 'on' && !c.on) pvState.view = 'cut';
     $('.pv__no', pv).textContent = `R—${p.no} / ${String(D.products.length).padStart(2, '0')} · ${p.type}`;
     $('.pv__name', pv).textContent = p.name;
-    $('.pv__price', pv).textContent = price(p.price);
+    $('.pv__price', pv).textContent = price(priceOf(p, c));
     $('.pv__blurb', pv).textContent = p.blurb;
     $('.pv__details', pv).innerHTML = p.details.map(d => `<li>${d}</li>`).join('');
     $('[data-pv-color]', pv).textContent = c.label;
     const sw = $('[data-pv-swatches]', pv);
     sw.innerHTML = p.colors.map(x => `<button style="background:${swatchBg(x)}" class="${x.key === c.key ? 'is-on' : ''}" data-ck="${x.key}" aria-label="${x.label}" title="${x.label}"></button>`).join('');
-    $('[data-pv-sizes]', pv).innerHTML = D.sizes.map(s => `<button class="${s === pvState.size ? 'is-on' : ''}" data-size="${s}">${s}</button>`).join('');
+    $('[data-pv-sizes]', pv).innerHTML = (p.sizes || D.sizes).map(s => `<button class="${s === pvState.size ? 'is-on' : ''}" data-size="${s}">${s}</button>`).join('');
     $$('[data-view]', pv).forEach(b => {
       b.classList.toggle('is-on', b.dataset.view === pvState.view);
       b.disabled = b.dataset.view === 'cut' ? !c.cut : !c.on;
     });
     const add = $('[data-pv-add]', pv);
     add.classList.toggle('is-wait', !pvState.size);
-    add.textContent = pvState.size ? `Add to bag — ${price(p.price)}` : 'Select a size';
+    add.textContent = pvState.size ? `Add to bag — ${price(priceOf(p, c))}` : 'Select a size';
     if (pvState.open) { try { history.replaceState(null, '', `#piece/${p.id}/${c.key}`); } catch (e) {} }
     const src = pvState.view === 'cut' ? cutSrc(c.cut) : onSrc(c.on);
     if (pvImg.getAttribute('src') !== src) {
@@ -665,7 +668,7 @@
   function renderBag() {
     const count = bag.reduce((n, b) => n + b.qty, 0);
     $$('[data-bag-count]').forEach(n => n.textContent = count);
-    $('[data-bag-total]').textContent = price(bag.reduce((n, b) => n + byId[b.pid].price * b.qty, 0));
+    $('[data-bag-total]').textContent = price(bag.reduce((n, b) => n + priceOf(byId[b.pid], colorOf(byId[b.pid], b.ck)) * b.qty, 0));
     if (!bag.length) { bagItems.innerHTML = '<div class="bag__empty"><b>Your bag is empty</b><span class="mono">Pick something off the rail</span></div>'; return; }
     bagItems.innerHTML = bag.map((b, i) => {
       const p = byId[b.pid], c = colorOf(p, b.ck);
@@ -673,7 +676,7 @@
       return `<div class="bi"><div class="bi__img">${img}</div>
         <div><div class="bi__name">${p.name}</div><div class="bi__meta mono">${c.label} · ${b.size}</div>
         <div class="bi__qty mono"><button data-q="${i}" data-d="-1" aria-label="Less">−</button><span>${b.qty}</span><button data-q="${i}" data-d="1" aria-label="More">+</button></div></div>
-        <div style="text-align:right"><div class="mono">${price(p.price * b.qty)}</div><button class="bi__remove mono" data-rm="${i}" style="margin-top:10px">Remove</button></div></div>`;
+        <div style="text-align:right"><div class="mono">${price(priceOf(p, c) * b.qty)}</div><button class="bi__remove mono" data-rm="${i}" style="margin-top:10px">Remove</button></div></div>`;
     }).join('');
   }
   function addToBag(pid, ck, size) {
@@ -770,6 +773,27 @@
     else if (location.hash === '#bag') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} setTimeout(openBag, 150); }
     else if (location.hash.length > 1 && $(location.hash)) setTimeout(() => scrollToHash(location.hash), 200);
   }
+
+  // Live prices: read them from the Shopify store, so a price changed in Shopify shows here too.
+  // Matches by variant ID; anything not found (drafts, or Shopify unreachable) keeps the price in products.js.
+  fetch(`https://${D.shopDomain}/products.json?limit=250`)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(({ products }) => {
+      const byVariant = {};
+      products.forEach(sp => sp.variants.forEach(v => { byVariant[v.id] = Number(v.price); }));
+      D.products.forEach(p => p.colors.forEach(c => {
+        const found = Object.values(c.shopify || {}).map(id => byVariant[id]).filter(n => n != null && !isNaN(n));
+        if (found.length) c.price = Math.max(...found);
+      }));
+      $$('[data-pp]').forEach(n => { const [pid, ck] = n.dataset.pp.split('|'); const p = byId[pid]; if (p) n.textContent = price(priceOf(p, colorOf(p, ck))); });
+      if (pvState && pvState.pid) {
+        const p = byId[pvState.pid], c = colorOf(p, pvState.ck);
+        $('.pv__price', pv).textContent = price(priceOf(p, c));
+        if (pvState.size) $('[data-pv-add]', pv).textContent = `Add to bag — ${price(priceOf(p, c))}`;
+      }
+      renderBag();
+    })
+    .catch(() => {});
 
   let lastW = window.innerWidth;
   window.addEventListener('resize', () => {
