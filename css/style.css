@@ -355,6 +355,12 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
 .pv__views button, .pv__sizes button { padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; transition: .25s; }
 .pv__views button.is-on, .pv__sizes button.is-on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .pv__views button:disabled { opacity: .3; cursor: default; }
+.pv__shots { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+.pv__shots[hidden] { display: none; }
+.pv__shots::-webkit-scrollbar { display: none; }
+.pv__shots button { flex: 0 0 auto; width: 44px; height: 56px; padding: 0; border: 1px solid var(--line); opacity: .55; transition: .25s; overflow: hidden; background: #fff; }
+.pv__shots button.is-on, .pv__shots button:hover { opacity: 1; border-color: var(--ink); }
+.pv__shots img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .pv__views button:not(.is-on):not(:disabled):hover, .pv__sizes button:not(.is-on):hover { border-color: var(--ink); }
 .pv__row { display: flex; flex-direction: column; gap: 10px; }
 .pv__label { color: var(--ink-2); }

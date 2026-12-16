@@ -14,6 +14,7 @@
   const priceOf = (p, c) => (c && c.price != null) ? c.price : p.price;   // a colour can have its own price (from Shopify)
   const cutSrc = n => `img/cut/${n}.webp`;
   const onSrc = n => `img/on/${n}.webp`;
+  const shootSrc = n => `img/shoot/${n}.webp`;   // real photos from the shoot
   const price = n => `${Number(n).toLocaleString('en-US')} ${D.currency}`;
   const swatchBg = c => c.hex2 ? `repeating-linear-gradient(180deg, ${c.hex} 0 5px, ${c.hex2} 5px 8px)` : c.hex;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -553,13 +554,15 @@
      PRODUCT VIEW
   ========================================================= */
   const pv = $('.pv'), pvImg = $('.pv__img', pv), veil = $('.pv__veil', pv);
-  const pvState = { pid: null, ck: null, view: 'cut', size: null, open: false };
+  const pvState = { pid: null, ck: null, view: 'cut', size: null, open: false, shot: 0 };
   const order = D.products.map(p => p.id);
 
   function pvRender(animateImg) {
     const p = byId[pvState.pid], c = colorOf(p, pvState.ck);
+    const hasOn = !!(c.on || (c.shoot && c.shoot.length));
     if (pvState.view === 'cut' && !c.cut) pvState.view = 'on';
-    if (pvState.view === 'on' && !c.on) pvState.view = 'cut';
+    if (pvState.view === 'on' && !hasOn) pvState.view = 'cut';
+    if (!c.shoot || pvState.shot >= c.shoot.length) pvState.shot = 0;
     $('.pv__no', pv).textContent = `R—${p.no} / ${String(D.products.length).padStart(2, '0')} · ${p.type}`;
     $('.pv__name', pv).textContent = p.name;
     $('.pv__price', pv).textContent = price(priceOf(p, c));
@@ -571,13 +574,17 @@
     $('[data-pv-sizes]', pv).innerHTML = (p.sizes || D.sizes).map(s => `<button class="${s === pvState.size ? 'is-on' : ''}" data-size="${s}">${s}</button>`).join('');
     $$('[data-view]', pv).forEach(b => {
       b.classList.toggle('is-on', b.dataset.view === pvState.view);
-      b.disabled = b.dataset.view === 'cut' ? !c.cut : !c.on;
+      b.disabled = b.dataset.view === 'cut' ? !c.cut : !hasOn;
     });
     const add = $('[data-pv-add]', pv);
     add.classList.toggle('is-wait', !pvState.size);
     add.textContent = pvState.size ? `Add to bag — ${price(priceOf(p, c))}` : 'Select a size';
     if (pvState.open) { try { history.replaceState(null, '', `#piece/${p.id}/${c.key}`); } catch (e) {} }
-    const src = pvState.view === 'cut' ? cutSrc(c.cut) : onSrc(c.on);
+    const shots = $('[data-pv-shots]', pv);
+    const showShots = pvState.view === 'on' && c.shoot && c.shoot.length > 1;
+    shots.hidden = !showShots;
+    shots.innerHTML = showShots ? c.shoot.map((n, i) => `<button class="${i === pvState.shot ? 'is-on' : ''}" data-shot="${i}" aria-label="Photo ${i + 1}"><img src="${shootSrc(n)}" alt="" loading="lazy"></button>`).join('') : '';
+    const src = pvState.view === 'cut' ? cutSrc(c.cut) : (c.shoot && c.shoot.length ? shootSrc(c.shoot[pvState.shot]) : onSrc(c.on));
     if (pvImg.getAttribute('src') !== src) {
       pvImg.src = src;
       pvImg.alt = `${p.name} in ${c.label}`;
@@ -588,7 +595,7 @@
 
   function openPV(pid, ck, view = 'cut', fromImg) {
     if (!byId[pid]) return;
-    Object.assign(pvState, { pid, ck: colorOf(byId[pid], ck).key, view, size: null });
+    Object.assign(pvState, { pid, ck: colorOf(byId[pid], ck).key, view, size: null, shot: 0 });
     pvImg.removeAttribute('src');
     pvRender(false);
     const wasOpen = pvState.open;
@@ -632,7 +639,9 @@
     const st = e.target.closest('[data-pv-step]');
     if (st) return stepPV(+st.dataset.pvStep);
     const sw = e.target.closest('[data-ck]');
-    if (sw) { pvState.ck = sw.dataset.ck; return pvRender(true); }
+    if (sw) { pvState.ck = sw.dataset.ck; pvState.shot = 0; return pvRender(true); }
+    const sh = e.target.closest('[data-shot]');
+    if (sh) { pvState.shot = +sh.dataset.shot; return pvRender(true); }
     const v = e.target.closest('[data-view]');
     if (v && !v.disabled) { pvState.view = v.dataset.view; return pvRender(true); }
     const s = e.target.closest('[data-size]');

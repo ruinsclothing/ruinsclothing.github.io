@@ -22,9 +22,9 @@ window.RUINS = {
       blurb: 'Brushed fleece, cut boxy with dropped shoulders. Full-length metal zip and a deep front pocket.',
       details: ['Boxy fit, dropped shoulders', 'Full-length metal zip', 'Ribbed cuffs and hem', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'grey', label: 'Grey Marl', hex: '#b7b7b5', cut: 'hoodie-grey', on: 'hoodie-grey', shopify: { S: 68525062324451, M: 68525062357219, L: 68525062389987 } },
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'hoodie-black', on: 'hoodie-black', shopify: { S: 68525062455523, M: 68525062488291, L: 68525062521059 } },
-        { key: 'brown', label: 'Brown', hex: '#5b4c3e', cut: 'hoodie-brown', on: 'hoodie-brown', shopify: { S: 68525062586595, M: 68525062619363, L: 68525062652131 } }
+        { key: 'grey', label: 'Grey Marl', hex: '#b7b7b5', cut: 'hoodie-grey', on: 'hoodie-grey', shopify: { S: 68525062324451, M: 68525062357219, L: 68525062389987 }, shoot: ['zip-hoodie-grey-1', 'zip-hoodie-grey-2', 'zip-hoodie-grey-3', 'zip-hoodie-grey-4', 'zip-hoodie-grey-5', 'zip-hoodie-grey-6'] },
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'hoodie-black', on: 'hoodie-black', shopify: { S: 68525062455523, M: 68525062488291, L: 68525062521059 }, shoot: ['zip-hoodie-black-1', 'zip-hoodie-black-2', 'zip-hoodie-black-3', 'zip-hoodie-black-4'] },
+        { key: 'brown', label: 'Brown', hex: '#5b4c3e', cut: 'hoodie-brown', on: 'hoodie-brown', shopify: { S: 68525062586595, M: 68525062619363, L: 68525062652131 }, shoot: ['zip-hoodie-brown-1', 'zip-hoodie-brown-2', 'zip-hoodie-brown-3'] }
       ]
     },
     {
@@ -33,8 +33,8 @@ window.RUINS = {
       blurb: 'A textured knit with a wide zip collar and a full-length metal zip. Fitted and cropped.',
       details: ['Wide zip collar', 'Full-length metal zip', 'Fitted, cropped body', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'zip-jacket-textured-black', on: null, shopify: { 'S/M': 68894933778659, 'M/L': 68894933811427 } },
-        { key: 'brown', label: 'Chocolate', hex: '#3f2219', cut: 'zip-jacket-boucle-brown', on: null, shopify: { 'S/M': 68894933909731, 'M/L': 68894933942499 } }
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'zip-jacket-textured-black', on: null, shopify: { 'S/M': 68894933778659, 'M/L': 68894933811427 }, shoot: ['knit-zip-jacket-black-1', 'knit-zip-jacket-black-2', 'knit-zip-jacket-black-3'] },
+        { key: 'brown', label: 'Chocolate', hex: '#3f2219', cut: 'zip-jacket-boucle-brown', on: null, shopify: { 'S/M': 68894933909731, 'M/L': 68894933942499 }, shoot: ['knit-zip-jacket-brown-1', 'knit-zip-jacket-brown-2', 'knit-zip-jacket-brown-3'] }
       ]
     },
     {
@@ -43,8 +43,8 @@ window.RUINS = {
       blurb: 'Long-sleeve knit polo with a three-button placket. Soft, structured, easy to dress up or down.',
       details: ['Three-button placket', 'Ribbed collar, cuffs and hem', 'Relaxed fit', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'polo-black', on: 'polo-black', shopify: { 'S/M': 68525063307491, 'L/XL': 68525063340259 } },
-        { key: 'brown', label: 'Brown', hex: '#5a2f26', cut: 'polo-brown', on: 'polo-brown', shopify: { 'S/M': 68525063438563, 'L/XL': 68525063471331 } }
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'polo-black', on: 'polo-black', shopify: { 'S/M': 68525063307491, 'L/XL': 68525063340259 }, shoot: ['knit-polo-black-1', 'knit-polo-black-2', 'knit-polo-black-3', 'knit-polo-black-4', 'knit-polo-black-5', 'knit-polo-black-6'] },
+        { key: 'brown', label: 'Brown', hex: '#5a2f26', cut: 'polo-brown', on: 'polo-brown', shopify: { 'S/M': 68525063438563, 'L/XL': 68525063471331 }, shoot: ['knit-polo-brown-1', 'knit-polo-brown-2', 'knit-polo-brown-3', 'knit-polo-brown-4'] }
       ]
     },
     {
@@ -53,8 +53,8 @@ window.RUINS = {
       blurb: 'The everyday knit. Ribbed crew neck, dropped shoulders and a clean, boxy line.',
       details: ['Ribbed crew neck', 'Dropped shoulders', 'Boxy fit', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'chocolate', label: 'Chocolate', hex: '#4b241c', cut: 'crewneck-chocolate', on: 'crewneck-chocolate', shopify: { 'S/M': 68525063569635, 'L/XL': 68525063602403 } },
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'crewneck-black', on: 'crewneck-black', shopify: { 'S/M': 68525063700707, 'L/XL': 68525063733475 } }
+        { key: 'chocolate', label: 'Chocolate', hex: '#4b241c', cut: 'crewneck-chocolate', on: 'crewneck-chocolate', shopify: { 'S/M': 68525063569635, 'L/XL': 68525063602403 }, shoot: ['knit-crewneck-chocolate-1', 'knit-crewneck-chocolate-2', 'knit-crewneck-chocolate-3', 'knit-crewneck-chocolate-4'] },
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'crewneck-black', on: 'crewneck-black', shopify: { 'S/M': 68525063700707, 'L/XL': 68525063733475 }, shoot: ['knit-crewneck-black-1', 'knit-crewneck-black-2', 'knit-crewneck-black-3', 'knit-crewneck-black-4', 'knit-crewneck-black-5', 'knit-crewneck-black-6'] }
       ]
     },
     {
@@ -63,8 +63,8 @@ window.RUINS = {
       blurb: 'Bold stripes on a one-shoulder knit, gathered at the waist with a deep rib.',
       details: ['One-shoulder neckline', 'Deep ribbed waistband', 'Cropped fit', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'brown', label: 'Brown / Sky', hex: '#4b2a20', hex2: '#8fb3e3', cut: 'stripe-brown', on: 'stripe-brown', shopify: { 'S/M': 68525063995619, 'M/L': 68525064028387 } },
-        { key: 'navy', label: 'Navy / Sky', hex: '#1d2535', hex2: '#a9c8ee', cut: 'stripe-navy', on: 'stripe-navy', shopify: { 'S/M': 68525064126691, 'M/L': 68525064159459 } }
+        { key: 'brown', label: 'Brown / Sky', hex: '#4b2a20', hex2: '#8fb3e3', cut: 'stripe-brown', on: 'stripe-brown', shopify: { 'S/M': 68525063995619, 'M/L': 68525064028387 }, shoot: ['striped-off-shoulder-brown-1', 'striped-off-shoulder-brown-2', 'striped-off-shoulder-brown-3', 'striped-off-shoulder-brown-4'] },
+        { key: 'navy', label: 'Navy / Sky', hex: '#1d2535', hex2: '#a9c8ee', cut: 'stripe-navy', on: 'stripe-navy', shopify: { 'S/M': 68525064126691, 'M/L': 68525064159459 }, shoot: ['striped-off-shoulder-navy-1', 'striped-off-shoulder-navy-2', 'striped-off-shoulder-navy-3', 'striped-off-shoulder-navy-4'] }
       ]
     },
     {
@@ -83,9 +83,9 @@ window.RUINS = {
       blurb: 'A fitted long-sleeve rib with a four-button placket. Clean on its own, easy under a knit.',
       details: ['Four-button placket', 'Fine rib, fitted body', 'Long sleeves', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'white', label: 'White', hex: '#f7f7f5', cut: 'rib-henley-white', on: null, shopify: { S: 68894934302947, M: 68894934335715, L: 68894934368483 } },
-        { key: 'brown', label: 'Chocolate', hex: '#4b241c', cut: 'rib-henley-brown', on: null, shopify: { S: 68894934434019, M: 68894934466787, L: 68894934499555 } },
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'rib-henley-black', on: null, shopify: { S: 68894934565091, M: 68894934597859, L: 68894934630627 } }
+        { key: 'white', label: 'White', hex: '#f7f7f5', cut: 'rib-henley-white', on: null, shopify: { S: 68894934302947, M: 68894934335715, L: 68894934368483 }, shoot: ['ribbed-henley-white-1', 'ribbed-henley-white-2', 'ribbed-henley-white-3', 'ribbed-henley-white-4', 'ribbed-henley-white-5', 'ribbed-henley-white-6', 'ribbed-henley-white-7', 'ribbed-henley-white-8', 'ribbed-henley-white-9', 'ribbed-henley-white-10'] },
+        { key: 'brown', label: 'Chocolate', hex: '#4b241c', cut: 'rib-henley-brown', on: null, shopify: { S: 68894934434019, M: 68894934466787, L: 68894934499555 }, shoot: ['ribbed-henley-brown-1', 'ribbed-henley-brown-2', 'ribbed-henley-brown-3', 'ribbed-henley-brown-4'] },
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'rib-henley-black', on: null, shopify: { S: 68894934565091, M: 68894934597859, L: 68894934630627 }, shoot: ['ribbed-henley-black-1', 'ribbed-henley-black-2', 'ribbed-henley-black-3'] }
       ]
     },
     {
