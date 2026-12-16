@@ -73,8 +73,8 @@ window.RUINS = {
       blurb: 'A soft, relaxed knit with a short button placket. Quiet, warm, made to layer.',
       details: ['Button placket', 'Collarless neck', 'Relaxed fit', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'ivory', label: 'Ivory', hex: '#ece6d6', cut: 'henley-ivory', on: 'henley-cream', shopify: { 'S/M': 68894934040803, 'L/XL': 68894934073571 } },
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'henley-black', on: 'henley-black', shopify: { 'S/M': 68894934171875, 'L/XL': 68894934204643 } }
+        { key: 'ivory', label: 'Ivory', hex: '#ece6d6', cut: 'henley-ivory', on: 'henley-cream', shopify: { 'S/M': 68894934040803, 'L/XL': 68894934073571 }, shoot: ['knit-henley-ivory-1', 'knit-henley-ivory-2', 'knit-henley-ivory-3', 'knit-henley-ivory-4'] },
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'henley-black', on: 'henley-black', shopify: { 'S/M': 68894934171875, 'L/XL': 68894934204643 }, shoot: ['knit-henley-black-1', 'knit-henley-black-2', 'knit-henley-black-3', 'knit-henley-black-4'] }
       ]
     },
     {
@@ -83,7 +83,7 @@ window.RUINS = {
       blurb: 'A fitted long-sleeve rib with a four-button placket. Clean on its own, easy under a knit.',
       details: ['Four-button placket', 'Fine rib, fitted body', 'Long sleeves', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'white', label: 'White', hex: '#f7f7f5', cut: 'rib-henley-white', on: null, shopify: { S: 68894934302947, M: 68894934335715, L: 68894934368483 }, shoot: ['ribbed-henley-white-1', 'ribbed-henley-white-2', 'ribbed-henley-white-3', 'ribbed-henley-white-4', 'ribbed-henley-white-5', 'ribbed-henley-white-6', 'ribbed-henley-white-7', 'ribbed-henley-white-8', 'ribbed-henley-white-9', 'ribbed-henley-white-10'] },
+        { key: 'white', label: 'White', hex: '#f7f7f5', cut: 'rib-henley-white', on: null, shopify: { S: 68894934302947, M: 68894934335715, L: 68894934368483 }, shoot: ['ribbed-henley-white-1', 'ribbed-henley-white-2', 'ribbed-henley-white-3', 'ribbed-henley-white-4', 'ribbed-henley-white-5', 'ribbed-henley-white-6'] },
         { key: 'brown', label: 'Chocolate', hex: '#4b241c', cut: 'rib-henley-brown', on: null, shopify: { S: 68894934434019, M: 68894934466787, L: 68894934499555 }, shoot: ['ribbed-henley-brown-1', 'ribbed-henley-brown-2', 'ribbed-henley-brown-3', 'ribbed-henley-brown-4'] },
         { key: 'black', label: 'Black', hex: '#161616', cut: 'rib-henley-black', on: null, shopify: { S: 68894934565091, M: 68894934597859, L: 68894934630627 }, shoot: ['ribbed-henley-black-1', 'ribbed-henley-black-2', 'ribbed-henley-black-3'] }
       ]
@@ -95,8 +95,7 @@ window.RUINS = {
       details: ['Round ribbed neck', 'Six-button front', 'Boxy fit', 'Fabric and care: coming soon'],
       colors: [
         { key: 'brown', label: 'Brown / Sky', hex: '#3d2418', hex2: '#a9c8ee', cut: 'stripe-cardigan-brown', on: null, shopify: { 'S/M': 69342145937635, 'M/L': 69342145970403 } },
-        { key: 'navy', label: 'Navy / Grey', hex: '#1a2333', hex2: '#b9b9b9', cut: 'stripe-cardigan-navy', on: null, shopify: { 'S/M': 69342148821219, 'M/L': 69342148853987 } },
-        { key: 'burgundy', label: 'Burgundy / Pink', hex: '#4e0f1d', hex2: '#f4a7c8', cut: 'stripe-cardigan-burgundy', on: null, shopify: { 'S/M': 69342148985059, 'M/L': 69342149017827 } }
+        { key: 'burgundy', label: 'Burgundy / Pink', hex: '#4e0f1d', hex2: '#f4a7c8', cut: 'stripe-cardigan-burgundy-v2', on: null, shopify: { 'S/M': 69342148985059, 'M/L': 69342149017827 } }
       ]
     }
   ],
@@ -105,7 +104,7 @@ window.RUINS = {
   rail: [
     ['zip-hoodie', 'grey'], ['knit-zip-jacket', 'black'], ['knit-henley', 'ivory'], ['knit-crewneck', 'chocolate'],
     ['striped-off-shoulder', 'brown'], ['striped-cardigan', 'brown'], ['zip-hoodie', 'black'], ['ribbed-henley', 'white'], ['knit-zip-jacket', 'brown'], ['knit-polo', 'brown'],
-    ['knit-polo', 'black'], ['striped-off-shoulder', 'navy'], ['striped-cardigan', 'navy'], ['zip-hoodie', 'brown'], ['ribbed-henley', 'brown'], ['knit-crewneck', 'black'], ['striped-cardigan', 'burgundy'], ['knit-henley', 'black'], ['ribbed-henley', 'black']
+    ['knit-polo', 'black'], ['striped-off-shoulder', 'navy'], ['zip-hoodie', 'brown'], ['ribbed-henley', 'brown'], ['knit-crewneck', 'black'], ['striped-cardigan', 'burgundy'], ['knit-henley', 'black'], ['ribbed-henley', 'black']
   ],
 
   /* Shop grid order (Jana, Dec 2026): rows of two on phone.

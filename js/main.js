@@ -451,14 +451,15 @@
     const one = ck ? colorOf(p, ck) : null;             // a card for one colour (the two jackets)
     const withCut = one ? (one.cut && one) : p.colors.find(c => c.cut);
     const main = one || withCut || p.colors[0];
-    const onC = (main.on && main) || p.colors.find(c => c.on);
+    const hasShoot = c => c.shoot && c.shoot.length;
+    const onC = (hasShoot(main) && main) || p.colors.find(hasShoot);
     const card = el('article', 'card');
     card.dataset.pid = p.id; card.dataset.type = p.type;
     card.innerHTML = `
       <div class="card__media ${withCut ? '' : 'only-on'}">
         <span class="card__no mono">R—${p.no}</span>
         ${withCut ? `<img class="card__cut" src="${cutSrc(main.cut)}" alt="${p.name} in ${main.label}" loading="lazy">` : ''}
-        ${onC ? `<img class="card__on" src="${onSrc(onC.on)}" alt="${p.name} worn, ${onC.label}" loading="lazy">` : ''}
+        ${onC ? `<img class="card__on" src="${shootSrc(onC.shoot[0])}" alt="${p.name} worn, ${onC.label}" loading="lazy">` : ''}
         <button class="card__add mono">Quick add +</button>
       </div>
       <div class="card__row"><span class="card__name">${p.name}</span><span class="mono" data-pp="${p.id}|${main.key}">${price(priceOf(p, main))}</span></div>
@@ -559,7 +560,7 @@
 
   function pvRender(animateImg) {
     const p = byId[pvState.pid], c = colorOf(p, pvState.ck);
-    const hasOn = !!(c.on || (c.shoot && c.shoot.length));
+    const hasOn = !!(c.shoot && c.shoot.length);   // real shoot photos only
     if (pvState.view === 'cut' && !c.cut) pvState.view = 'on';
     if (pvState.view === 'on' && !hasOn) pvState.view = 'cut';
     if (!c.shoot || pvState.shot >= c.shoot.length) pvState.shot = 0;
@@ -584,7 +585,7 @@
     const showShots = pvState.view === 'on' && c.shoot && c.shoot.length > 1;
     shots.hidden = !showShots;
     shots.innerHTML = showShots ? c.shoot.map((n, i) => `<button class="${i === pvState.shot ? 'is-on' : ''}" data-shot="${i}" aria-label="Photo ${i + 1}"><img src="${shootSrc(n)}" alt="" loading="lazy"></button>`).join('') : '';
-    const src = pvState.view === 'cut' ? cutSrc(c.cut) : (c.shoot && c.shoot.length ? shootSrc(c.shoot[pvState.shot]) : onSrc(c.on));
+    const src = pvState.view === 'cut' ? cutSrc(c.cut) : shootSrc(c.shoot[pvState.shot]);
     if (pvImg.getAttribute('src') !== src) {
       pvImg.src = src;
       pvImg.alt = `${p.name} in ${c.label}`;
@@ -681,7 +682,7 @@
     if (!bag.length) { bagItems.innerHTML = '<div class="bag__empty"><b>Your bag is empty</b><span class="mono">Pick something off the rail</span></div>'; return; }
     bagItems.innerHTML = bag.map((b, i) => {
       const p = byId[b.pid], c = colorOf(p, b.ck);
-      const img = c.cut ? `<img src="${cutSrc(c.cut)}" alt="">` : `<img class="is-photo" src="${onSrc(c.on)}" alt="">`;
+      const img = c.cut ? `<img src="${cutSrc(c.cut)}" alt="">` : (c.shoot && c.shoot.length ? `<img class="is-photo" src="${shootSrc(c.shoot[0])}" alt="">` : '');
       return `<div class="bi"><div class="bi__img">${img}</div>
         <div><div class="bi__name">${p.name}</div><div class="bi__meta mono">${c.label} · ${b.size}</div>
         <div class="bi__qty mono"><button data-q="${i}" data-d="-1" aria-label="Less">−</button><span>${b.qty}</span><button data-q="${i}" data-d="1" aria-label="More">+</button></div></div>
