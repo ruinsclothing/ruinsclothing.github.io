@@ -558,7 +558,25 @@
   const pvState = { pid: null, ck: null, view: 'cut', size: null, open: false, shot: 0 };
   const order = D.products.map(p => p.id);
 
-  function pvRender(animateImg) {
+  /* Picture change: wait until the next photo is loaded, then slide it in (no flash, no blur). */
+  let swapTok = 0, pvWant = null;
+  const preload = srcs => srcs.forEach(u => { const i = new Image(); i.src = u; });
+  function swapImg(src, alt, isPhoto, dir) {
+    const tok = ++swapTok;
+    const next = new Image(); next.src = src;
+    const ready = (next.decode ? next.decode() : Promise.resolve()).catch(() => {});
+    gsap.killTweensOf(pvImg);
+    gsap.set(pvImg, { y: 0, scale: 1 });   // finish any opening animation that was still running
+    const out = gsap.to(pvImg, { autoAlpha: 0, x: dir ? -dir * 36 : 0, duration: 0.2, ease: 'power2.in' });
+    Promise.all([ready, out.then()]).then(() => {
+      if (tok !== swapTok) return;
+      pvImg.src = src; pvImg.alt = alt; pvImg.classList.toggle('is-photo', isPhoto);
+      gsap.fromTo(pvImg, { autoAlpha: 0, x: dir ? dir * 36 : 0, scale: dir ? 1 : 1.02 },
+        { autoAlpha: 1, x: 0, scale: 1, duration: 0.45, ease: 'power3.out' });
+    });
+  }
+
+  function pvRender(animateImg, dir = 0) {
     const p = byId[pvState.pid], c = colorOf(p, pvState.ck);
     const hasOn = !!(c.shoot && c.shoot.length);   // real shoot photos only
     if (pvState.view === 'cut' && !c.cut) pvState.view = 'on';
@@ -568,6 +586,7 @@
     $('.pv__name', pv).textContent = p.name;
     $('.pv__price', pv).textContent = price(priceOf(p, c));
     $('.pv__blurb', pv).textContent = p.blurb;
+    const pre = $('[data-pv-pre]', pv); pre.hidden = !p.preorder; pre.textContent = p.preorder || '';
     $('.pv__details', pv).innerHTML = p.details.map(d => `<li>${d}</li>`).join('');
     $('[data-pv-color]', pv).textContent = c.label;
     const sw = $('[data-pv-swatches]', pv);
@@ -588,12 +607,16 @@
     shots.hidden = !showShots;
     shots.innerHTML = showShots ? c.shoot.map((n, i) => `<button class="${i === pvState.shot ? 'is-on' : ''}" data-shot="${i}" aria-label="Photo ${i + 1}"><img src="${shootSrc(n)}" alt="" loading="lazy"></button>`).join('') : '';
     const src = pvState.view === 'cut' ? cutSrc(c.cut) : shootSrc(c.shoot[pvState.shot]);
-    if (pvImg.getAttribute('src') !== src) {
-      pvImg.src = src;
-      pvImg.alt = `${p.name} in ${c.label}`;
-      pvImg.classList.toggle('is-photo', pvState.view === 'on');
-      if (animateImg) gsap.fromTo(pvImg, { autoAlpha: 0, filter: B(14), scale: 1.04 }, { autoAlpha: 1, filter: B(0), scale: 1, duration: 0.6, ease: 'power3.out' });
+    if (pvWant !== src || pvImg.getAttribute('src') === null) {
+      pvWant = src;
+      const alt = `${p.name} in ${c.label}`;
+      if (animateImg) swapImg(src, alt, pvState.view === 'on', dir);
+      else {
+        swapTok++; gsap.killTweensOf(pvImg); gsap.set(pvImg, { x: 0, y: 0, scale: 1 });
+        pvImg.src = src; pvImg.alt = alt; pvImg.classList.toggle('is-photo', pvState.view === 'on');
+      }
     }
+    preload([c.cut && cutSrc(c.cut), ...(c.shoot || []).map(shootSrc)].filter(Boolean));
   }
 
   function openPV(pid, ck, view = 'cut', fromImg) {
@@ -628,6 +651,7 @@
     if (!pvState.open) return;
     pvState.open = false;
     gsap.to($$('.pv__info > *, .pv__close, .pv__arrow', pv), { autoAlpha: 0, y: 10, duration: 0.25 });
+    swapTok++; gsap.killTweensOf(pvImg);
     gsap.to(pvImg, { autoAlpha: 0, scale: 0.96, filter: B(10), duration: 0.35 });
     gsap.to(veil, { opacity: 0, duration: 0.45, delay: 0.1, onComplete: () => {
       pv.classList.remove('is-open'); pv.setAttribute('aria-hidden', 'true');
@@ -669,8 +693,7 @@
     let i = seq.findIndex(x => x.view === pvState.view && (x.view === 'cut' || x.shot === pvState.shot));
     i = (i + dir + seq.length) % seq.length;
     Object.assign(pvState, seq[i]);
-    pvRender(true);
-    gsap.fromTo(pvImg, { x: dir * 60 }, { x: 0, duration: 0.6, ease: 'power3.out' });
+    pvRender(true, dir);
   }
   function stepPV(dir) {
     $('.pv__info', pv).scrollTop = 0; pv.scrollTop = 0;
@@ -678,8 +701,7 @@
     const p = byId[order[i]];
     const c = p.colors.find(x => x.cut) || p.colors[0];
     Object.assign(pvState, { pid: p.id, ck: c.key, view: c.cut ? 'cut' : 'on', size: null, shot: 0 });
-    gsap.fromTo(pvImg, { x: dir * 60 }, { x: 0, duration: 0.6, ease: 'power3.out' });
-    pvRender(true);
+    pvRender(true, dir);
     try { history.replaceState(null, '', `#piece/${p.id}/${c.key}`); } catch (e) {}
   }
 
@@ -702,7 +724,7 @@
       const p = byId[b.pid], c = colorOf(p, b.ck);
       const img = c.cut ? `<img src="${cutSrc(c.cut)}" alt="">` : (c.shoot && c.shoot.length ? `<img class="is-photo" src="${shootSrc(c.shoot[0])}" alt="">` : '');
       return `<div class="bi"><div class="bi__img">${img}</div>
-        <div><div class="bi__name">${p.name}</div><div class="bi__meta mono">${c.label} · ${b.size}</div>
+        <div><div class="bi__name">${p.name}</div><div class="bi__meta mono">${c.label} · ${b.size}</div>${p.preorder ? `<div class="bi__pre mono">${p.preorder}</div>` : ''}
         <div class="bi__qty mono"><button data-q="${i}" data-d="-1" aria-label="Less">−</button><span>${b.qty}</span><button data-q="${i}" data-d="1" aria-label="More">+</button></div></div>
         <div style="text-align:right"><div class="mono">${price(priceOf(p, c) * b.qty)}</div><button class="bi__remove mono" data-rm="${i}" style="margin-top:10px">Remove</button></div></div>`;
     }).join('');
@@ -732,7 +754,10 @@
     if (!bag.length) return toast('Your bag is empty');
     // Shopify cart permalink: https://STORE/cart/VARIANT:QTY,VARIANT:QTY
     const lines = bag.map(b => { const v = colorOf(byId[b.pid], b.ck).shopify || {}; return v[b.size] ? `${v[b.size]}:${b.qty}` : null; });
-    if (lines.every(Boolean)) { location.href = `https://${D.shopDomain}/cart/${lines.join(',')}`; return; }
+    // pre-order pieces: the note goes with the order so the team sees it in Shopify
+    const pre = [...new Set(bag.map(b => byId[b.pid]).filter(p => p.preorder).map(p => `${p.name}: ${p.preorder}`))];
+    const note = pre.length ? `?note=${encodeURIComponent(pre.join(' '))}` : '';
+    if (lines.every(Boolean)) { location.href = `https://${D.shopDomain}/cart/${lines.join(',')}${note}`; return; }
     toast('Checkout opens once the shop is linked to Shopify');
   });
   renderBag();

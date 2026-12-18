@@ -29,6 +29,7 @@ window.RUINS = {
     },
     {
       id: 'knit-zip-jacket', no: '02', name: 'Knit Zip Jacket', type: 'Jackets', price: 0, soon: true,   // shows "Coming soon" on its shop card
+      preorder: 'Pre-order: this piece takes 2 weeks to be ready.',   // shown on the product page, in the bag and sent to Shopify checkout
       sizes: ['S/M', 'M/L'],
       blurb: 'A textured knit with a wide zip collar and a full-length metal zip. Fitted and cropped.',
       details: ['Wide zip collar', 'Full-length metal zip', 'Fitted, cropped body', 'Fabric and care: coming soon'],

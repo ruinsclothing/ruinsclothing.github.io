@@ -373,6 +373,8 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
 .pv__add { width: 100%; padding: 17px; margin-top: 4px; }
 .pv__add.is-wait { background: var(--paper-2); color: var(--ink-2); }
 .pv__blurb { color: var(--ink-2); max-width: 40ch; }
+.pv__pre { margin: 2px 0 0; padding: 12px 14px; border: 1px solid var(--line); font-size: 10.5px; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.bi__pre { margin-top: 6px; font-size: 9.5px; line-height: 1.45; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); max-width: 26ch; }
 .pv__details { list-style: none; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--ink-2); }
 .pv__details li::before { content: '— '; }
 .pv__next { width: 100%; padding: 17px; margin-top: 18px; }
