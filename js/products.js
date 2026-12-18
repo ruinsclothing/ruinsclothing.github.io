@@ -17,7 +17,7 @@ window.RUINS = {
   sizes: ['S', 'M', 'L', 'XL'],   // default only; each product lists its own sizes below
   products: [
     {
-      id: 'zip-hoodie', no: '01', name: 'Zip Hoodie', type: 'Hoodies', price: 0,
+      id: 'zip-hoodie', no: '01', name: 'Zip Hoodie', type: 'Jackets', price: 0,
       sizes: ['S', 'M', 'L'],
       blurb: 'Brushed fleece, cut boxy with dropped shoulders. Full-length metal zip and a deep front pocket.',
       details: ['Boxy fit, dropped shoulders', 'Full-length metal zip', 'Ribbed cuffs and hem', 'Fabric and care: coming soon'],
@@ -33,7 +33,7 @@ window.RUINS = {
       blurb: 'A textured knit with a wide zip collar and a full-length metal zip. Fitted and cropped.',
       details: ['Wide zip collar', 'Full-length metal zip', 'Fitted, cropped body', 'Fabric and care: coming soon'],
       colors: [
-        { key: 'black', label: 'Black', hex: '#161616', cut: 'zip-jacket-textured-black', on: null, shopify: { 'S/M': 68894933778659, 'M/L': 68894933811427 }, shoot: ['knit-zip-jacket-black-1', 'knit-zip-jacket-black-2', 'knit-zip-jacket-black-3'] },
+        { key: 'black', label: 'Black', hex: '#161616', cut: 'zip-jacket-textured-black', on: null, shopify: { 'S/M': 68894933778659, 'M/L': 68894933811427 }, shoot: ['knit-zip-jacket-black-4', 'knit-zip-jacket-black-5', 'knit-zip-jacket-black-6', 'knit-zip-jacket-black-7', 'knit-zip-jacket-black-1', 'knit-zip-jacket-black-2', 'knit-zip-jacket-black-3'] },
         { key: 'brown', label: 'Chocolate', hex: '#3f2219', cut: 'zip-jacket-boucle-brown', on: null, shopify: { 'S/M': 68894933909731, 'M/L': 68894933942499 }, shoot: ['knit-zip-jacket-brown-1', 'knit-zip-jacket-brown-2', 'knit-zip-jacket-brown-3'] }
       ]
     },
@@ -118,9 +118,8 @@ window.RUINS = {
 
   /* The big scrolling showcase (giant word behind the piece). */
   showcase: [
-    { id: 'zip-hoodie', color: 'grey', word: 'HOODIE' },
-    { id: 'knit-zip-jacket', color: 'brown', word: 'JACKET' },
     { id: 'knit-polo', color: 'brown', word: 'POLO' },
+    { id: 'knit-zip-jacket', color: 'brown', word: 'JACKET' },
     { id: 'striped-off-shoulder', color: 'brown', word: 'STRIPE' }
   ]
 };

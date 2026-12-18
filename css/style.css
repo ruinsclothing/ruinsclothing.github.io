@@ -375,6 +375,7 @@ body.menu-open .menu { clip-path: inset(0 0 0 0); pointer-events: auto; }
 .pv__blurb { color: var(--ink-2); max-width: 40ch; }
 .pv__details { list-style: none; display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--ink-2); }
 .pv__details li::before { content: '— '; }
+.pv__next { width: 100%; padding: 17px; margin-top: 18px; }
 @media (max-width: 900px) {
   .pv { grid-template-columns: 1fr; align-content: start; }
   .pv__stage { min-height: 0; height: 56svh; padding: 64px 20px 10px; }

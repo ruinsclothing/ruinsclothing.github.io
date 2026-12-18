@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Montserrat:wght@500;600;700;800;900&family=Raleway:wght@200;300&family=Sedgwick+Ave+Display&family=Barlow+Condensed:wght@300&family=Instrument+Serif:ital@1&family=Anton&family=Caveat:wght@500&family=IBM+Plex+Mono:wght@400;500&family=Doto:wght@900&display=swap" rel="stylesheet">
   <script>(function(){var t='brown';try{var q=new URLSearchParams(location.search).get('theme');if(q==='orange'||q==='green'||q==='brand'||q==='brown')t=q;}catch(e){}if(t!=='orange')document.documentElement.setAttribute('data-theme',t);})();</script>
-  <link rel="stylesheet" href="vendor/lenis.css?v=20261216103750">
-  <link rel="stylesheet" href="css/style.css?v=20261216103750">
+  <link rel="stylesheet" href="vendor/lenis.css?v=20261218204718">
+  <link rel="stylesheet" href="css/style.css?v=20261218204718">
 </head>
 <body class="is-loading">
 
@@ -81,8 +81,8 @@
   <!-- ANNOUNCEMENT -->
   <div class="announce" aria-label="Announcement">
     <div class="announce__track mono">
-      <span>Archive 01 — out now</span><span>Basics built to last</span><span>Made in Cairo</span><span>Prices coming soon</span>
-      <span>Archive 01 — out now</span><span>Basics built to last</span><span>Made in Cairo</span><span>Prices coming soon</span>
+      <span>Archive 01 — out now</span><span>Basics built to last</span><span>Made in Cairo</span>
+      <span>Archive 01 — out now</span><span>Basics built to last</span><span>Made in Cairo</span>
     </div>
   </div>
 
@@ -148,7 +148,6 @@
         <div class="shop__filters mono" role="tablist" data-filters>
           <button class="is-on" data-filter="all">All</button>
           <button data-filter="Knitwear">Knitwear</button>
-          <button data-filter="Hoodies">Hoodies</button>
           <button data-filter="Jackets">Jackets</button>
           <button data-filter="Tops">Tops</button>
         </div>
@@ -230,13 +229,6 @@
   <!-- FOOTER -->
   <footer class="foot">
     <div class="foot__top">
-      <div class="foot__news">
-        <p class="mono">First access to Archive 02</p>
-        <form class="foot__form" data-news>
-          <input type="email" required placeholder="Your email" aria-label="Your email">
-          <button type="submit" class="mono">Join</button>
-        </form>
-      </div>
       <div class="foot__cols mono">
         <div><b>Shop</b><a href="#shop">All pieces</a><a href="#archive">Archive 01</a><a href="#shop" data-filter-link="Knitwear">Knitwear</a></div>
         <div><b>Help</b><a href="#" data-soon>Shipping</a><a href="#" data-soon>Returns</a><a href="#" data-soon>Size guide</a></div>
@@ -251,8 +243,8 @@
   <div class="pv" aria-hidden="true" role="dialog" aria-label="Product" data-lenis-prevent>
     <div class="pv__veil" data-pv-close></div>
     <button class="pv__close mono" data-pv-close>Close ✕</button>
-    <button class="pv__arrow pv__arrow--prev mono" data-pv-step="-1" aria-label="Previous piece">←</button>
-    <button class="pv__arrow pv__arrow--next mono" data-pv-step="1" aria-label="Next piece">→</button>
+    <button class="pv__arrow pv__arrow--prev mono" data-pv-photo="-1" aria-label="Previous photo">←</button>
+    <button class="pv__arrow pv__arrow--next mono" data-pv-photo="1" aria-label="Next photo">→</button>
     <div class="pv__stage"><img class="pv__img" alt=""></div>
     <div class="pv__info">
       <div class="pv__no mono"></div>
@@ -274,6 +266,7 @@
       <button class="btn btn--solid pv__add" data-pv-add>Select a size</button>
       <p class="pv__blurb"></p>
       <ul class="pv__details mono"></ul>
+      <button class="btn btn--line pv__next" data-pv-step="1">Next product →</button>
     </div>
   </div>
 
@@ -306,17 +299,17 @@
     window.addEventListener('load', function(){ setTimeout(function(){
       var d = document.createElement('pre'); d.id = 'dbg';
       d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#111;color:#0f0;font:11px/1.4 monospace;padding:10px;white-space:pre-wrap;max-height:45vh;overflow:auto;border-radius:6px';
-      d.textContent = 'RUINS check ' + '20261216103750' + '\nwidth ' + innerWidth + ' · hover ' + matchMedia('(hover: hover)').matches + ' · reduceMotion ' + matchMedia('(prefers-reduced-motion: reduce)').matches +
+      d.textContent = 'RUINS check ' + '20261218204718' + '\nwidth ' + innerWidth + ' · hover ' + matchMedia('(hover: hover)').matches + ' · reduceMotion ' + matchMedia('(prefers-reduced-motion: reduce)').matches +
         '\ngsap ' + (typeof gsap) + ' · ScrollTrigger ' + (typeof ScrollTrigger) + ' · Lenis ' + (typeof Lenis) +
         '\nloader gone ' + (getComputedStyle(document.querySelector('.loader')).display === 'none') + ' · rail pieces ' + document.querySelectorAll('.ri').length +
         '\n' + navigator.userAgent + '\nerrors: ' + (errs.length ? '\n' + errs.join('\n') : 'none');
       document.body.appendChild(d); }, 6000); });
   })();
   </script>
-  <script src="vendor/gsap.min.js?v=20261216103750"></script>
-  <script src="vendor/ScrollTrigger.min.js?v=20261216103750"></script>
-  <script src="vendor/lenis.min.js?v=20261216103750"></script>
-  <script src="js/products.js?v=20261216103750"></script>
-  <script src="js/main.js?v=20261216103750"></script>
+  <script src="vendor/gsap.min.js?v=20261218204718"></script>
+  <script src="vendor/ScrollTrigger.min.js?v=20261218204718"></script>
+  <script src="vendor/lenis.min.js?v=20261218204718"></script>
+  <script src="js/products.js?v=20261218204718"></script>
+  <script src="js/main.js?v=20261218204718"></script>
 </body>
 </html>

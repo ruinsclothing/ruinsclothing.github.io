@@ -457,7 +457,6 @@
     card.dataset.pid = p.id; card.dataset.type = p.type;
     card.innerHTML = `
       <div class="card__media ${withCut ? '' : 'only-on'}">
-        <span class="card__no mono">R—${p.no}</span>
         ${withCut ? `<img class="card__cut" src="${cutSrc(main.cut)}" alt="${p.name} in ${main.label}" loading="lazy">` : ''}
         ${onC ? `<img class="card__on" src="${shootSrc(onC.shoot[0])}" alt="${p.name} worn, ${onC.label}" loading="lazy">` : ''}
         <button class="card__add mono">Quick add +</button>
@@ -581,6 +580,8 @@
     add.classList.toggle('is-wait', !pvState.size);
     add.textContent = pvState.size ? `Add to bag — ${price(priceOf(p, c))}` : 'Select a size';
     if (pvState.open) { try { history.replaceState(null, '', `#piece/${p.id}/${c.key}`); } catch (e) {} }
+    const nPics = (c.cut ? 1 : 0) + (c.shoot ? c.shoot.length : 0);
+    $$('.pv__arrow', pv).forEach(x => { x.style.visibility = nPics > 1 ? '' : 'hidden'; });
     const shots = $('[data-pv-shots]', pv);
     const showShots = pvState.view === 'on' && c.shoot && c.shoot.length > 1;
     shots.hidden = !showShots;
@@ -639,6 +640,8 @@
     if (e.target.closest('[data-pv-close]')) return closePV();
     const st = e.target.closest('[data-pv-step]');
     if (st) return stepPV(+st.dataset.pvStep);
+    const ph = e.target.closest('[data-pv-photo]');
+    if (ph) return stepPhoto(+ph.dataset.pvPhoto);
     const sw = e.target.closest('[data-ck]');
     if (sw) { pvState.ck = sw.dataset.ck; pvState.shot = 0; return pvRender(true); }
     const sh = e.target.closest('[data-shot]');
@@ -655,11 +658,25 @@
       addToBag(pvState.pid, pvState.ck, pvState.size);
     }
   });
+  /* Side arrows: flip through this colour's pictures (clothing picture, then the On body photos). */
+  function stepPhoto(dir) {
+    const c = colorOf(byId[pvState.pid], pvState.ck);
+    const seq = [];
+    if (c.cut) seq.push({ view: 'cut', shot: 0 });
+    (c.shoot || []).forEach((n, i) => seq.push({ view: 'on', shot: i }));
+    if (seq.length < 2) return;
+    let i = seq.findIndex(x => x.view === pvState.view && (x.view === 'cut' || x.shot === pvState.shot));
+    i = (i + dir + seq.length) % seq.length;
+    Object.assign(pvState, seq[i]);
+    pvRender(true);
+    gsap.fromTo(pvImg, { x: dir * 60 }, { x: 0, duration: 0.6, ease: 'power3.out' });
+  }
   function stepPV(dir) {
+    $('.pv__info', pv).scrollTop = 0; pv.scrollTop = 0;
     const i = (order.indexOf(pvState.pid) + dir + order.length) % order.length;
     const p = byId[order[i]];
     const c = p.colors.find(x => x.cut) || p.colors[0];
-    Object.assign(pvState, { pid: p.id, ck: c.key, view: c.cut ? 'cut' : 'on', size: null });
+    Object.assign(pvState, { pid: p.id, ck: c.key, view: c.cut ? 'cut' : 'on', size: null, shot: 0 });
     gsap.fromTo(pvImg, { x: dir * 60 }, { x: 0, duration: 0.6, ease: 'power3.out' });
     pvRender(true);
     try { history.replaceState(null, '', `#piece/${p.id}/${c.key}`); } catch (e) {}
@@ -719,11 +736,10 @@
   });
   renderBag();
 
-  $('[data-news]').addEventListener('submit', e => { e.preventDefault(); toast('Sign-up opens with the shop launch'); e.target.reset(); });
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (bagEl.classList.contains('is-open')) closeBag(); else if (pvState.open) closePV(); else if (zoomed) zoomOut(); else closeMenu(); }
-    if (pvState.open && !bagEl.classList.contains('is-open')) { if (e.key === 'ArrowRight') stepPV(1); if (e.key === 'ArrowLeft') stepPV(-1); }
+    if (pvState.open && !bagEl.classList.contains('is-open')) { if (e.key === 'ArrowRight') stepPhoto(1); if (e.key === 'ArrowLeft') stepPhoto(-1); }
   });
 
   /* =========================================================
