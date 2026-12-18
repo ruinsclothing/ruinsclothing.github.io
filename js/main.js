@@ -14,7 +14,7 @@
   const priceOf = (p, c) => (c && c.price != null) ? c.price : p.price;   // a colour can have its own price (from Shopify)
   const cutSrc = n => `img/cut/${n}.webp`;
   const onSrc = n => `img/on/${n}.webp`;
-  const shootSrc = n => `img/shoot/${n}.webp`;   // real photos from the shoot
+  const shootSrc = n => `img/shoot/${n}.webp?c=2`;   // real photos from the shoot (c = crop version: bump when photos are re-cut)
   const price = n => `${Number(n).toLocaleString('en-US')} ${D.currency}`;
   const swatchBg = c => c.hex2 ? `repeating-linear-gradient(180deg, ${c.hex} 0 5px, ${c.hex2} 5px 8px)` : c.hex;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -457,6 +457,7 @@
     card.dataset.pid = p.id; card.dataset.type = p.type;
     card.innerHTML = `
       <div class="card__media ${withCut ? '' : 'only-on'}">
+        ${p.soon ? '<span class="card__no mono">Coming soon</span>' : ''}
         ${withCut ? `<img class="card__cut" src="${cutSrc(main.cut)}" alt="${p.name} in ${main.label}" loading="lazy">` : ''}
         ${onC ? `<img class="card__on" src="${shootSrc(onC.shoot[0])}" alt="${p.name} worn, ${onC.label}" loading="lazy">` : ''}
         <button class="card__add mono">Quick add +</button>

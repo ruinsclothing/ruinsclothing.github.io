@@ -28,7 +28,7 @@ window.RUINS = {
       ]
     },
     {
-      id: 'knit-zip-jacket', no: '02', name: 'Knit Zip Jacket', type: 'Jackets', price: 0,
+      id: 'knit-zip-jacket', no: '02', name: 'Knit Zip Jacket', type: 'Jackets', price: 0, soon: true,   // shows "Coming soon" on its shop card
       sizes: ['S/M', 'M/L'],
       blurb: 'A textured knit with a wide zip collar and a full-length metal zip. Fitted and cropped.',
       details: ['Wide zip collar', 'Full-length metal zip', 'Fitted, cropped body', 'Fabric and care: coming soon'],
@@ -112,7 +112,7 @@ window.RUINS = {
   shop: [
     ['knit-polo'], ['knit-henley'],
     ['knit-crewneck'], ['striped-off-shoulder'], ['striped-cardigan'],
-    ['knit-zip-jacket', 'black'], ['knit-zip-jacket', 'brown'],
+    ['knit-zip-jacket'],
     ['ribbed-henley'], ['zip-hoodie']
   ],
 
@@ -120,6 +120,6 @@ window.RUINS = {
   showcase: [
     { id: 'knit-polo', color: 'brown', word: 'POLO' },
     { id: 'knit-zip-jacket', color: 'brown', word: 'JACKET' },
-    { id: 'striped-off-shoulder', color: 'brown', word: 'STRIPE' }
+    { id: 'striped-cardigan', color: 'brown', word: 'STRIPE' }
   ]
 };
